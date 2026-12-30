@@ -2,6 +2,20 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Si falta un archivo de la web (pasa si se entra justo al publicar una
+      // versión nueva), recarga la página. Como mucho una vez por minuto.
+      addEventListener('error', function (event) {
+        var el = event.target
+        var url = el.tagName === 'SCRIPT' ? el.src : el.rel === 'stylesheet' ? el.href : ''
+        if (url.indexOf(location.origin + '/assets/') !== 0) return
+        try {
+          if (Date.now() - Number(sessionStorage.getItem('recarga') || 0) < 60000) return
+          sessionStorage.setItem('recarga', Date.now())
+        } catch (e) { return }
+        setTimeout(function () { location.reload() }, 1500)
+      }, true)
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
