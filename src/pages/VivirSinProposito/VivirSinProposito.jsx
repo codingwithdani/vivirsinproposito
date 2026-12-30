@@ -5,6 +5,7 @@ import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
 import LetGo from '../../components/LetGo/LetGo'
 import Balloon from '../../components/Balloon/Balloon'
+import { META } from './meta'
 import './VivirSinProposito.css'
 
 const AMAZON_URL = 'https://amzn.to/3Sxyw8P'
@@ -38,14 +39,14 @@ function VivirSinProposito() {
   return (
     <>
       <Helmet>
-        <title>Vivir sin Propósito — Carlos A. Aguilera (Malavé)</title>
-        <meta name="description" content="¿Y si la presión de tener un propósito es lo que te impide vivir? Un libro que cuestiona el mandato del éxito a través de filosofía, psicología y cultura popular." />
-        <link rel="canonical" href="https://www.malaveautor.com/vivir-sin-proposito" />
+        <title>{META.title}</title>
+        <meta name="description" content={META.description} />
+        <link rel="canonical" href={META.url} />
         <meta property="og:type" content="book" />
-        <meta property="og:url" content="https://www.malaveautor.com/vivir-sin-proposito" />
-        <meta property="og:title" content="Vivir sin Propósito — Carlos A. Aguilera (Malavé)" />
-        <meta property="og:description" content="¿Y si la presión de tener un propósito es lo que te impide vivir? Un libro que cuestiona el mandato del éxito a través de filosofía, psicología y cultura popular." />
-<script type="application/ld+json">{JSON.stringify({
+        <meta property="og:url" content={META.url} />
+        <meta property="og:title" content={META.title} />
+        <meta property="og:description" content={META.description} />
+        <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
           "name": "Vivir sin Propósito",
