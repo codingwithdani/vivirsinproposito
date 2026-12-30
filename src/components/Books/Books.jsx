@@ -1,60 +1,70 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Books.css'
-import BookCard from './BookCard'
+
+function BookDetails({ items }) {
+  return (
+    <details className="book-details">
+      <summary>Qué vas a encontrar</summary>
+      <ul>
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </details>
+  )
+}
 
 function Books() {
-  const booksData = [
-    {
-      badge: 'NUEVO',
-      badgeType: '',
-      slug: 'vivir-sin-proposito',
-      coverImage: '/VivirSinProposito-v2.jpg',
-      category: 'DESARROLLO PERSONAL · FILOSOFÍA DE VIDA',
-      title: '¿Y si realmente no es necesario tener un Propósito para ser feliz?',
-      intro: 'Vivimos bombardeados por la idea de que debemos tener un gran propósito, dejar un legado y trascender. Pero, ¿qué pasa si esa presión es, en sí misma, lo que te impide vivir plenamente?',
-      features: [
-        'Cuestiona los mandatos culturales sobre el éxito y el significado',
-        'Descubre nuevas formas de habitar tu vida con aceptación y presencia',
-        'Explora personajes icónicos como espejos de tu propia historia',
-        'Un diálogo íntimo que abre posibilidades en lugar de cerrarlas'
-      ]
-    },
-    {
-      badge: 'DISRUPTIVO',
-      badgeType: '',
-      coverImage: '/ganaleAlDepredador-v2.jpg',
-      amazonLink: 'https://amzn.to/4eDQs9f',
-      category: 'PSICOLOGÍA LABORAL · AUTOPROTECCIÓN',
-      title: '¿Y si nadie viene a rescatarte?',
-      intro: 'La violencia en el trabajo no siempre se ve. A veces es sutil, silenciosa, sistemática. Este libro te da las herramientas para reconocerla, enfrentarla y salir adelante.',
-      features: [
-        'Identifica patrones de violencia directa y sutil en tu entorno',
-        'Aprende estrategias concretas de empoderamiento ante el agresor',
-        'Toma medidas preventivas antes de que el daño se profundice',
-        'Escrito de forma amena, como un juego con reglas claras para ganar'
-      ]
-    }
-  ]
+  const predator = useRef(null)
+  const [clawed, setClawed] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setClawed(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.35 })
+    observer.observe(predator.current)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <section className="books" id="libros">
-      <div className="books-container">
-        <div className="books-header">
-          <p className="books-label">PUBLICACIONES</p>
-          <h2 className="books-title">
-             Ideas para mentes inquietas
-          </h2>
-          <p className="books-description">
-            Escritos desde la experiencia, con lenguaje accesible y reflexiones
-            que te invitan a actuar.
-          </p>
-        </div>
+    <section className="books" id="libros" aria-label="Libros">
+      <article className="book">
+        <img src="/VivirSinProposito-v2.webp" alt="Portada de Vivir sin Propósito" width="1000" height="1600" loading="lazy" />
+        <h2>¿Y si realmente no es necesario tener un Propósito para ser feliz?</h2>
+        <p>
+          Vivimos bombardeados por la idea de que debemos tener un gran propósito, dejar un legado y trascender. Pero, ¿qué pasa si esa presión es, en sí misma, lo que te impide vivir plenamente?
+        </p>
+        <BookDetails items={[
+          'Cuestiona los mandatos culturales sobre el éxito y el significado',
+          'Descubre nuevas formas de habitar tu vida con aceptación y presencia',
+          'Explora personajes icónicos como espejos de tu propia historia',
+          'Un diálogo íntimo que abre posibilidades en lugar de cerrarlas',
+        ]} />
+        <Link className="btn" to="/vivir-sin-proposito">Quiero saber más</Link>
+        <div className="balloon-anchor" />
+      </article>
 
-        <div className="books-grid">
-          {booksData.map((book, index) => (
-            <BookCard key={index} {...book} />
-          ))}
-        </div>
-      </div>
+      <article ref={predator} className={`book book--predator${clawed ? ' is-clawed' : ''}`}>
+        <svg className="book-claw" viewBox="350 450 570 620" aria-hidden="true">
+          <path d="M700 457Q690 720 358 1049Q660 720 700 457" />
+          <path d="M809 472Q800 740 467 1057Q765 740 809 472" />
+          <path d="M909 503Q905 780 576 1062Q860 780 909 503" />
+        </svg>
+        <img src="/ganaleAlDepredador-v2.webp" alt="Portada de Gánale al Depredador" width="1000" height="1600" loading="lazy" />
+        <h2>¿Y si nadie viene a rescatarte?</h2>
+        <p>
+          La violencia en el trabajo no siempre se ve. A veces es sutil, silenciosa, sistemática. Este libro te da las herramientas para reconocerla, enfrentarla y salir adelante.
+        </p>
+        <BookDetails items={[
+          'Identifica patrones de violencia directa y sutil en tu entorno',
+          'Aprende estrategias concretas de empoderamiento ante el agresor',
+          'Toma medidas preventivas antes de que el daño se profundice',
+          'Escrito de forma amena, como un juego con reglas claras para ganar',
+        ]} />
+        <a className="btn" href="https://amzn.to/4eDQs9f" target="_blank" rel="noopener noreferrer">Lo quiero</a>
+      </article>
     </section>
   )
 }

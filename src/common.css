@@ -1,199 +1,44 @@
-/* ── Common styles ── */
-
-/*
-  Breakpoints:
-  --bp-tablet:  968px
-  --bp-mobile:  768px
-  --bp-small:   480px
-*/
-
-/* Labels */
-.section-label {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1rem;
-  display: block;
-}
-
-/* Titles */
-.section-title {
-  font-family: var(--font-display);
-  font-size: 2.75rem;
-  line-height: 1.15;
-  margin: 0 0 1.5rem 0;
-  font-weight: 400;
-  color: var(--navy);
-}
-
-/* Descriptions */
-.section-description {
-  font-size: 1.1rem;
-  line-height: 1.75;
-  margin: 0;
-  color: var(--slate);
-}
-
-/* Cards */
-.card {
-  border-radius: 12px;
-  padding: 2.5rem;
-  border: 1px solid var(--navy-pale);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-  background-color: var(--white);
-}
-
-.card:hover {
-  box-shadow: 0 12px 32px rgba(26, 51, 80, 0.08);
-  transform: translateY(-3px);
-}
-
-.card-large {
-  border-radius: 16px;
-  padding: 2.5rem;
-}
-
-/* Buttons */
+/* ── Botones compartidos ── */
 .btn {
-  border: none;
-  padding: 0.9rem 2rem;
-  border-radius: 4px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.btn-primary {
-  background-color: var(--navy);
-  color: var(--white);
-}
-
-.btn-primary:hover {
-  background-color: var(--navy-mid);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(26, 51, 80, 0.25);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: var(--navy);
-  border: 1.5px solid var(--navy);
-  padding: calc(0.9rem - 1.5px) calc(2rem - 1.5px);
-}
-
-.btn-secondary:hover {
-  background-color: var(--navy);
-  color: var(--white);
-  transform: translateY(-2px);
-}
-
-/* Tags */
-.tag {
-  background-color: var(--cream-mid);
-  color: var(--slate);
-  padding: 0.5rem 1.1rem;
-  border-radius: 3px;
-  font-size: 0.85rem;
-  border: 1px solid rgba(26, 51, 80, 0.12);
-  transition: all 0.2s ease;
   display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid var(--navy);
+  border-radius: 2px;
+  background: var(--navy);
+  color: var(--white);
+  font: 500 1.0625rem/1.5 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.tag:hover {
-  background-color: var(--gold-pale);
-  border-color: var(--gold);
+.btn--line {
+  background: transparent;
   color: var(--navy);
 }
 
-/* Grid layouts */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+.btn--light {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
 }
 
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-/* Color utilities */
-.text-primary   { color: var(--navy); }
-.text-secondary { color: var(--slate); }
-.text-accent    { color: var(--gold); }
-.bg-light       { background-color: var(--cream); }
-.bg-dark        { background-color: var(--navy); color: var(--white); }
-
-/* ── Animations ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.animate-fade-up {
-  opacity: 0;
-  animation: fadeUp 0.7s ease forwards;
-}
-
-.animate-fade-in {
-  opacity: 0;
-  animation: fadeIn 0.6s ease forwards;
-}
-
-/* ── Responsive ── */
-@media (max-width: 968px) {
-  .grid-2,
-  .grid-3 {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .section-title {
-    font-size: 2rem;
+/* Solo con ratón: en táctil el color se quedaría puesto tras tocar. */
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
   }
 }
 
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 1.75rem;
-  }
-
-  .section-description {
-    font-size: 1rem;
-  }
-
-  .card {
-    padding: 2rem;
-  }
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-@media (max-width: 480px) {
-  .section-title {
-    font-size: 1.5rem;
-  }
-
-  .card {
-    padding: 1.5rem;
-  }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
 }

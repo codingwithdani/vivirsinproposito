@@ -5,7 +5,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-copyright">
-          © Carlos A. (Malavé)· Psicólogo, Autor y Conferencista · México
+          © Carlos A. Aguilera (Malavé), psicólogo, autor y conferencista. México
         </div>
       </div>
     </footer>

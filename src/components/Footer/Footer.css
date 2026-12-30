@@ -29,7 +29,7 @@
 .footer-copyright {
   font-family: var(--font-body);
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--navy-soft);
   letter-spacing: 0.3px;
 }
 

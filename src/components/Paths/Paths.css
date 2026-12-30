@@ -1,0 +1,120 @@
+.paths {
+  background: var(--white);
+  padding: 3.5rem 0 0;
+}
+
+.paths-title {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  margin: 0;
+  padding: 0 5vw 1.75rem;
+}
+
+.paths-row {
+  display: flex;
+  /* Título y cajas caben juntos en una pantalla de portátil. */
+  height: clamp(520px, calc(100svh - var(--header-height) - 9rem), 760px);
+}
+
+.path {
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+  background: var(--navy-deep);
+  transition: flex-grow 0.55s var(--ease);
+}
+
+.path.is-active {
+  flex-grow: 2;
+}
+
+.path + .path {
+  border-left: 3px solid var(--white);
+}
+
+.path img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 78%;
+  object-fit: cover;
+  object-position: 42% 40%;
+  transition: object-position 0.55s var(--ease);
+}
+
+.path--leer img { object-position: 38% 50%; }
+.path--personas img { object-position: 22% 40%; }
+.path--personas.is-active img { object-position: 50% 40%; }
+
+.path::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(13, 22, 40, 0) 28%, var(--navy-deep) 71%);
+}
+
+.path .balloon-anchor {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: 20%;
+  right: 16%;
+}
+
+.path--personas .balloon-anchor { right: calc(50% - 20px); }
+.path--equipos .balloon-anchor { top: 17%; right: 19%; }
+
+.path-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 2.6vw 2.75rem;
+}
+
+.path-body h3 {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.2em;
+  margin: 0;
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.path-body p {
+  max-width: 40ch;
+  min-height: 6em;
+  margin: 0.75rem 0 1.4rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 799px) {
+  .paths-row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .path {
+    flex: none;
+    min-height: 540px;
+  }
+
+  .path + .path {
+    border-left: 0;
+    border-top: 3px solid var(--white);
+  }
+
+  .path-body { padding: 0 6vw 2.25rem; }
+  .path-body h3,
+  .path-body p { min-height: 0; }
+
+  .path .balloon-anchor { top: 14%; right: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path,
+  .path img { transition: none; }
+}

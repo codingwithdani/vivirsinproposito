@@ -8,80 +8,47 @@ function Contact() {
     <section className="contact" id="contacto">
       <div className="contact-container">
         <div className="contact-info">
-          <p className="contact-label">CONTACTO</p>
           <h2 className="contact-title">¿Hablamos?</h2>
           <p className="contact-description">
             Ya sea para contratar una conferencia, adquirir un libro o
             explorar una colaboración, estoy para escucharte.
           </p>
 
-          <div className="contact-methods">
-            <div className="contact-method">
-              <div className="method-icon">🌐</div>
-              <div className="method-info">
-                <p className="method-label">DISPONIBILIDAD</p>
-                <p className="method-value">México · Presencial y remoto</p>
-              </div>
+          <dl className="contact-methods">
+            <div>
+              <dt>Disponibilidad</dt>
+              <dd>México, presencial y remoto</dd>
             </div>
-
-            <div className="contact-method">
-              <div className="method-icon method-icon--instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
-                </svg>
-              </div>
-              <div className="method-info">
-                <p className="method-label">INSTAGRAM</p>
-                <a
-                  href="https://www.instagram.com/malaveautor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="method-link"
-                >
-                  @malaveautor
-                </a>
-              </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a href="https://www.instagram.com/malaveautor" target="_blank" rel="noopener noreferrer">@malaveautor</a>
+              </dd>
             </div>
-
-            <div className="contact-method">
-              <div className="method-icon method-icon--linkedin">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                  <rect x="2" y="9" width="4" height="12"/>
-                  <circle cx="4" cy="4" r="2"/>
-                </svg>
-              </div>
-              <div className="method-info">
-                <p className="method-label">LINKEDIN</p>
-                <a
-                  href="https://www.linkedin.com/in/aguileracarlos/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="method-link"
-                >
-                  aguileracarlos
-                </a>
-              </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/aguileracarlos/" target="_blank" rel="noopener noreferrer">aguileracarlos</a>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         <div className="contact-form-wrapper">
           {state.succeeded ? (
-            <div className="form-success">
+            <div className="form-success" role="status">
               <p>¡Gracias por tu mensaje! Te responderé pronto.</p>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="name">NOMBRE</label>
+                  <label htmlFor="name">Nombre</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     placeholder="Tu nombre completo"
                     required
                   />
@@ -89,22 +56,24 @@ function Contact() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="company">EMPRESA</label>
+                  <label htmlFor="company">Empresa (opcional)</label>
                   <input
                     type="text"
                     id="company"
                     name="company"
+                    autoComplete="organization"
                     placeholder="Nombre de tu empresa"
                   />
                 </div>
               </div>
 
               <div className="form-group">
-                <label htmlFor="email">EMAIL</label>
+                <label htmlFor="email">Correo electrónico</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   placeholder="tu@correo.com"
                   required
                 />
@@ -113,7 +82,7 @@ function Contact() {
 
 
               <div className="form-group">
-                <label htmlFor="message">MENSAJE</label>
+                <label htmlFor="message">Mensaje</label>
                 <textarea
                   id="message"
                   name="message"
@@ -126,12 +95,12 @@ function Contact() {
 
               <ValidationError errors={state.errors} className="form-error" />
 
-              <button type="submit" className="form-submit" disabled={state.submitting}>
-                {state.submitting ? 'Enviando...' : <>Enviar mensaje</>}
+              <button type="submit" className="btn form-submit" disabled={state.submitting}>
+                {state.submitting ? 'Enviando...' : 'Enviar mensaje'}
               </button>
 
               <p className="form-privacy">
-                🔒 Tu información es confidencial y nunca será compartida.
+                Tu información es confidencial y nunca será compartida.
               </p>
             </form>
           )}

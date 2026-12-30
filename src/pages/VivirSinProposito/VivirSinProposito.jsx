@@ -133,14 +133,23 @@ function VivirSinProposito() {
             <p className="vsp-label">RESEÑAS</p>
             <h2 className="vsp-section-title">Lo que dicen los lectores</h2>
             <div className="vsp-reviews-layout">
-              <div className="vsp-tiktok-wrapper">
+              <div className="vsp-tiktok">
+                {/* En localhost TikTok limita las peticiones y puede mostrar «Mira este vídeo en TikTok». */}
                 <iframe
-                  src="https://www.tiktok.com/embed/v2/7509219865564122373"
+                  src="https://www.tiktok.com/player/v1/7509219865564122373?rel=0"
                   className="vsp-tiktok-embed"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                   allowFullScreen
-                  allow="encrypted-media"
+                  loading="lazy"
                   title="Reseña de Vivir sin Propósito por @ladivinalectora"
                 />
+                <a
+                  href="https://www.tiktok.com/@ladivinalectora/video/7509219865564122373"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver la reseña en TikTok
+                </a>
               </div>
               <div className="vsp-reviews-content">
                 <div className="vsp-review-point">

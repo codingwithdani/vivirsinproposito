@@ -1,0 +1,33 @@
+.let-go {
+  background: var(--sky);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr;
+  align-items: center;
+  padding: 6rem 5vw 8rem;
+}
+
+.let-go h2 {
+  font-size: clamp(2.75rem, 7vw, 6.75rem);
+  margin: 0 0 2rem;
+}
+
+.let-go p {
+  margin: 0 0 1.5rem;
+  color: var(--slate);
+}
+
+.let-go .balloon-anchor { height: 260px; }
+
+@media (max-width: 799px) {
+  .let-go {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 4rem 6vw;
+  }
+
+  .let-go .balloon-anchor {
+    order: -1;
+    height: 240px;
+  }
+}

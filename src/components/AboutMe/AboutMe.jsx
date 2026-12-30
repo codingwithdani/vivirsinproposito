@@ -2,65 +2,26 @@ import './AboutMe.css'
 
 function AboutMe() {
   return (
-    <section className="about-me" id="sobre-mi">
-      <div className="about-me-container">
-        <div className="about-me-image">
-          <picture>
-              <source srcSet="/carlos.webp" type="image/webp" />
-              <img src="/carlos.png" alt="Carlos A. Aguilera (Malavé) presentando en conferencia" />
-            </picture>
-        </div>
-
-        <div className="about-me-content">
-          <p className="about-me-label">SOBRE MÍ</p>
-
-          <h2 className="about-me-title">
-            Una mirada crítica construida desde la experiencia
-          </h2>
-
-          <div className="about-me-text">
-            <p>
-              Gran parte de mi trayectoria laboral transcurrió en entornos altamente exigentes, donde el desgaste emocional podía convertirse en parte de la rutina. Esta experiencia me permitió observar cómo muchas personas normalizamos formas sutiles de violencia para demostrar nuestro valor o sostener las expectativas de los demás.
-            </p>
-
-            <p>
-              Desde entonces, mi trabajo ha girado alrededor de esta pregunta:
-            </p>
-
-            <p className="about-me-question">
-              ¿Vale la pena asumir ese costo para mantener una versión idealizada de nosotros mismos?
-            </p>
-
-            <p>
-              Las personas no siempre se quiebran por falta de voluntad o capacidad. También pueden quebrarse por vivir demasiado tiempo bajo presión.
-            </p>
-
-            <p>
-              A partir de esas preguntas nacieron mis libros. Y también la forma en que acompaño a personas y equipos.
-            </p>
-          </div>
-
-          <div className="about-me-features">
-            <div className="feature">
-              <div className="feature-content">
-                <h3 className="feature-title">Con personas</h3>
-                <p className="feature-description">
-                  Acompañamiento individual para quienes están revisando creencias, decisiones o estilos de vida que ya no les satisfacen.
-                </p>
-              </div>
-            </div>
-
-            <div className="feature">
-              <div className="feature-content">
-                <h3 className="feature-title">Con equipos y empresas</h3>
-                <p className="feature-description">
-                  Abordaje para identificar y resolver los puntos de fricción organizacional y de las dinámicas humanas.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section className="about" id="sobre-mi">
+      <div className="about-text">
+        <h2>Una mirada crítica construida desde la experiencia</h2>
+        <p>
+          Gran parte de mi trayectoria laboral transcurrió en entornos altamente exigentes, donde el desgaste emocional podía convertirse en parte de la rutina.
+        </p>
+        <p>
+          Esta experiencia me permitió observar cómo muchas personas normalizamos formas sutiles de violencia para demostrar nuestro valor o sostener las expectativas de los demás.
+        </p>
+        <p className="about-question">
+          ¿Vale la pena asumir ese costo para mantener una versión idealizada de nosotros mismos?
+        </p>
       </div>
+      <figure className="about-figure">
+        <div className="about-photo">
+          <img src="/carlos.webp" alt="Carlos A. Aguilera (Malavé) hablando en una conferencia" width="1254" height="1254" loading="lazy" />
+        </div>
+        <figcaption>Carlos A. Aguilera (Malavé), psicólogo, autor y conferencista</figcaption>
+        <div className="balloon-anchor" data-light="" />
+      </figure>
     </section>
   )
 }

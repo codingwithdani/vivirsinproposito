@@ -1,29 +1,33 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import './App.css'
 import Header from './components/Header/Header'
 import Hero from './components/Hero/Hero'
 import AboutMe from './components/AboutMe/AboutMe'
+import Paths from './components/Paths/Paths'
 import Services from './components/Services/Services'
 import Books from './components/Books/Books'
+import LetGo from './components/LetGo/LetGo'
+import Balloon from './components/Balloon/Balloon'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
 import VivirSinProposito from './pages/VivirSinProposito/VivirSinProposito'
 
 function Home() {
   const location = useLocation()
+  const [released, setReleased] = useState(false)
 
   useEffect(() => {
     if (location.hash) {
       const element = document.getElementById(location.hash.slice(1))
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        element.scrollIntoView({ block: 'start' })
         return
       }
     }
     window.scrollTo(0, 0)
-  }, [location.hash])
+  }, [location.hash, location.key])
 
   return (
     <>
@@ -37,10 +41,13 @@ function Home() {
       <main>
         <Hero />
         <AboutMe />
-        <Services />
+        <Paths />
         <Books />
+        <Services />
+        <LetGo released={released} onToggle={() => setReleased((value) => !value)} />
         <Contact />
       </main>
+      <Balloon released={released} />
       <Footer />
     </>
   )

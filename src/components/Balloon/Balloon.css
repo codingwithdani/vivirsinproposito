@@ -1,0 +1,11 @@
+.balloon-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Punto invisible hacia el que viaja el globo. Con data-light, el hilo se aclara. */
+.balloon-anchor {
+  pointer-events: none;
+}

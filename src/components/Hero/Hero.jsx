@@ -1,47 +1,23 @@
 import './Hero.css'
 
 function Hero() {
-  const handleScrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      })
-    }
-  }
-
   return (
     <section className="hero">
-      <div className="hero-container">
-        <div className="hero-content">
-          <h1 className="hero-title">
-            Desafía tus creencias.
-            <br />
-            <span className="hero-title-accent">Explora nuevas formas de vivir.</span>
-          </h1>
-
-          <p className="hero-description">
-             Carlos A. Aguilera (Malavé) explora las ideas que influyen en nuestra forma de pensar, decidir y vivir. A través de sus libros y proyectos, propone una mirada crítica sobre algunas de las creencias que solemos aceptar sin cuestionar.             
-          </p>
-          <div className="hero-cta">
-            <button className="btn-primary" onClick={() => handleScrollToSection('libros')}>
-              Descubre mis libros
-            </button>
-            <button className="btn-secondary" onClick={() => handleScrollToSection('contacto')}>
-              Colaboremos juntos
-            </button>
-          </div>
+      <div className="hero-content">
+        <h1>Desafía tus creencias. Explora nuevas formas de vivir.</h1>
+        <p>
+          <strong>Carlos A. Aguilera (Malavé), psicólogo, autor y conferencista.</strong>
+          <br />
+          Explora las ideas que influyen en nuestra forma de pensar, decidir y vivir.
+        </p>
+        <div className="btn-row">
+          <a className="btn" href="#libros">Descubre mis libros</a>
+          <a className="btn btn--line" href="#sobre-mi">Conoce al autor</a>
         </div>
-
-        <div className="hero-image">
-          <div className="hero-image-wrapper">
-            <picture>
-              <source srcSet="/carlos-aguilera.webp" type="image/webp" />
-              <img src="/carlos-aguilera.png" alt="Carlos A. Aguilera (Malavé)" width="960" height="960" fetchPriority="high" />
-            </picture>
-          </div>
-        </div>
+      </div>
+      <div className="hero-portrait">
+        <img src="/carlos-retrato.webp" alt="Carlos A. Aguilera (Malavé)" width="960" height="952" fetchPriority="high" />
+        <div className="balloon-anchor" />
       </div>
     </section>
   )
