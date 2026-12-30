@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.25rem 1.5rem;
-  padding: 0.75rem 5vw;
+  padding: 0.75rem var(--gutter);
   background: var(--sky);
 }
 
@@ -26,7 +26,7 @@
 }
 
 @media (max-width: 799px) {
-  .header { padding: 0.75rem 6vw; }
+  .header { padding: 0.75rem var(--gutter); }
 
   .nav {
     flex-basis: 100%;

@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: 1.5fr 0.5fr;
   align-items: center;
-  padding: 6rem 5vw 8rem;
+  padding: 6rem var(--gutter) 8rem;
 }
 
 .let-go h2 {
@@ -23,7 +23,7 @@
   .let-go {
     grid-template-columns: 1fr;
     align-content: center;
-    padding: 4rem 6vw;
+    padding: 4rem var(--gutter);
   }
 
   .let-go .balloon-anchor {

@@ -6,7 +6,7 @@
 .paths-title {
   font-size: clamp(2rem, 3.4vw, 3.25rem);
   margin: 0;
-  padding: 0 5vw 1.75rem;
+  padding: 0 var(--gutter) 1.75rem;
 }
 
 .paths-row {
@@ -74,6 +74,9 @@
   padding: 0 2.6vw 2.75rem;
 }
 
+/* El primer texto se alinea con el título de la sección. */
+.path--leer .path-body { padding-left: var(--gutter); }
+
 .path-body h3 {
   display: flex;
   align-items: flex-end;
@@ -107,7 +110,7 @@
     border-top: 3px solid var(--white);
   }
 
-  .path-body { padding: 0 6vw 2.25rem; }
+  .path .path-body { padding: 0 var(--gutter) 2.25rem; }
   .path-body h3,
   .path-body p { min-height: 0; }
 

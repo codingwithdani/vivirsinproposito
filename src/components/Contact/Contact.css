@@ -1,6 +1,6 @@
 .contact {
   background: var(--white);
-  padding: 7rem 5vw;
+  padding: 7rem var(--gutter);
 }
 
 .contact-container {
@@ -16,7 +16,6 @@
 }
 
 .contact-description {
-  max-width: 44ch;
   margin: 1.5rem 0 2.5rem;
   color: var(--slate);
 }
@@ -110,7 +109,7 @@
 .form-success p { margin: 0; }
 
 @media (max-width: 799px) {
-  .contact { padding: 4.5rem 6vw; }
+  .contact { padding: 4.5rem var(--gutter); }
 
   .contact-container {
     grid-template-columns: 1fr;

@@ -15,6 +15,10 @@
   --slate:     #43516b;
   --white:     #ffffff;
 
+  /* Margen lateral de toda la web. En pantallas muy anchas el contenido se
+     queda en 1600px, centrado. */
+  --gutter: max(5vw, calc((100vw - 1600px) / 2));
+
   --header-height: 4.25rem;
 
   font-family: var(--font-body);
@@ -68,7 +72,17 @@ html {
 }
 
 @media (max-width: 799px) {
-  :root { --header-height: 5.9rem; }
+  :root {
+    --header-height: 5.9rem;
+    --gutter: max(1.25rem, 6vw);
+  }
+
+  /* En una sola columna los textos aprovechan todo el ancho. El id gana a los
+     límites de ancho que cada sección pone para escritorio. */
+  #root :is(h1, h2, p, blockquote, details) {
+    max-width: none;
+    text-wrap: wrap;
+  }
 }
 
 [id] {

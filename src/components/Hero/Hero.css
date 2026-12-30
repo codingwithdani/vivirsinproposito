@@ -5,11 +5,15 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2vw;
   align-items: center;
-  padding: 1.5rem 5vw 0;
+  padding: 1.5rem var(--gutter) 0;
   overflow: hidden;
 }
 
-.hero-content { padding-bottom: 5.5rem; }
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 5.5rem;
+}
 
 .hero h1 {
   font-size: clamp(2.6rem, min(5.4vw, 10vh), 5.5rem);
@@ -58,7 +62,7 @@
   .hero {
     grid-template-columns: 1fr;
     gap: 0;
-    padding: 2.5rem 6vw 0;
+    padding: 2.5rem var(--gutter) 0;
   }
 
   .hero-content { padding-bottom: 1.25rem; }

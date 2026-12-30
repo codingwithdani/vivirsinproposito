@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 5.5rem 5vw 6rem;
+  padding: 5.5rem 5vw 6rem var(--gutter);
   background: var(--white);
 }
 
@@ -24,7 +24,7 @@
 }
 
 .book h2 {
-  max-width: 16ch;
+  max-width: 20ch;
   margin: 0 0 1.25rem;
   font-size: clamp(1.75rem, 3vw, 2.9rem);
   line-height: 1.1;
@@ -64,7 +64,10 @@
   height: 260px;
 }
 
-.book--predator { background: var(--paper); }
+.book--predator {
+  padding-inline: 5vw var(--gutter);
+  background: var(--paper);
+}
 
 .book--predator h2 {
   font-family: var(--font-impact);
@@ -91,8 +94,23 @@
 
 @media (max-width: 799px) {
   .books { grid-template-columns: 1fr; }
-  .book { padding: 4rem 6vw; }
-  .book-claw { height: 300px; }
+  .book,
+  .book--predator { padding: 4rem var(--gutter); }
+  .book img {
+    align-self: center;
+    width: min(100%, 280px);
+  }
+
+  /* El globo asoma por la esquina de la portada, sin tapar el título. */
+  .book .balloon-anchor {
+    left: calc(50% + 100px);
+    right: auto;
+    top: 4.5rem;
+    width: 50px;
+    height: 60px;
+  }
+
+  .book-claw { height: 340px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
