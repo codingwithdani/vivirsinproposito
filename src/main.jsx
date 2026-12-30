@@ -6,6 +6,9 @@ import './index.css'
 import './common.css'
 import App from './App.jsx'
 
+// Evita título, descripción y canonical duplicados con los de cada página.
+document.querySelectorAll('[data-default-head]').forEach((element) => element.remove())
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>

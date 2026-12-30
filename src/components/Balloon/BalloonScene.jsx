@@ -242,7 +242,7 @@ function FloatingBalloon({ released }) {
       goal.set(position.x, OFFSCREEN, 0)
     }
 
-    const scale = (isMobile ? 0.62 : 1.05) * (anchor?.door ? 0.86 : 1)
+    const scale = (isMobile ? 0.62 : clamp(size.width / 1200, 0.65, 1.05)) * (anchor?.door ? 0.86 : 1)
     const segment = 0.15 * scale * (isMobile ? 0.6 : 1)
     balloon.current.scale.setScalar(scale)
 

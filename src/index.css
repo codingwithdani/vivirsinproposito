@@ -17,9 +17,6 @@
 
   --header-height: 4.25rem;
 
-  /* ── Spacing scale ── */
-  --section-pad: 5rem 2rem;
-
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;

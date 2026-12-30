@@ -1,6 +1,9 @@
 import './LetGo.css'
 
-function LetGo({ released, onToggle }) {
+/* alwaysBuy: el botón de compra se ve desde el principio, no solo al soltar el globo. */
+function LetGo({ released, onToggle, alwaysBuy = false }) {
+  const showBuy = released || alwaysBuy
+
   return (
     <section className="let-go" id="soltar">
       <div className="let-go-content">
@@ -9,12 +12,12 @@ function LetGo({ released, onToggle }) {
           <p><em>Vivir sin Propósito</em> está disponible en formato físico y digital.</p>
         </div>
         <div className="btn-row">
-          {released && (
+          {showBuy && (
             <a className="btn" href="https://amzn.to/3Sxyw8P" target="_blank" rel="noopener noreferrer">
               Comprar en Amazon
             </a>
           )}
-          <button type="button" className={released ? 'btn btn--line' : 'btn'} onClick={onToggle}>
+          <button type="button" className={showBuy ? 'btn btn--line' : 'btn'} onClick={onToggle}>
             {released ? 'Traer el globo de vuelta' : 'Soltar el globo'}
           </button>
         </div>
