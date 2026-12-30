@@ -219,7 +219,7 @@
   .vsp-idea { gap: 1.75rem; }
   .vsp-idea p { font-size: 1.0625rem; }
   .vsp-idea .vsp-idea-lead { font-size: 1.25rem; }
-  .vsp-inside { gap: 4.5rem; }
+  .vsp-inside { gap: 2.5rem; }
 
   /* El vídeo es vertical: a todo el ancho no cabría en pantalla. */
   .vsp-tiktok {
