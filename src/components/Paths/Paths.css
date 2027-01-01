@@ -1,5 +1,4 @@
-/* La franja de abajo es la misma línea fina que separa los paneles. */
-.paths { padding-block: var(--section) 4px; }
+.paths { padding-top: var(--section); }
 
 .paths h2 {
   margin: 0 0 clamp(2rem, 4vw, 3.5rem);

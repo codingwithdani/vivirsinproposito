@@ -7,7 +7,7 @@ function Contact({ reason }) {
   const [state, handleSubmit] = useForm('xrevqaky')
 
   return (
-    <section className="contact dark" id="contacto">
+    <section className="contact" id="contacto">
       <svg className="contact-drawing drawing" viewBox="0 0 200 200" strokeWidth="0.95" aria-hidden="true">
         <path d={SPEECH_BUBBLES} />
       </svg>

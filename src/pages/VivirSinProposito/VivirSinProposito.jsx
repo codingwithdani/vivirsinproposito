@@ -5,7 +5,7 @@ import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
 import Release from '../../components/Release/Release'
 import DrawnLine from '../../components/DrawnLine/DrawnLine'
-import { LOOSE_BALLOON, LOOSE_BALLOON_FILL, QUESTION, QUESTION_BALLOON_FILL, STAIRS } from '../../drawings'
+import { QUESTION, QUESTION_BALLOON_FILL, STAIRS } from '../../drawings'
 import { META } from './meta'
 import './VivirSinProposito.css'
 
@@ -75,10 +75,6 @@ function VivirSinProposito() {
           </div>
           <div className="vsp-cover">
             <img src="/VivirSinProposito-v2.webp" alt="Portada del libro Vivir sin Propósito" width="1000" height="1600" fetchPriority="high" />
-            <svg className="vsp-balloon drawing" viewBox="0 90 200 560" strokeWidth="2.4" aria-hidden="true">
-              <path className="drawing-red" d={LOOSE_BALLOON_FILL} />
-              <path d={LOOSE_BALLOON} />
-            </svg>
           </div>
         </section>
 

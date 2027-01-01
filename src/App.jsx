@@ -7,7 +7,6 @@ import Hero from './components/Hero/Hero'
 import AboutMe from './components/AboutMe/AboutMe'
 import Paths from './components/Paths/Paths'
 import Books from './components/Books/Books'
-import Release from './components/Release/Release'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
 import VivirSinProposito from './pages/VivirSinProposito/VivirSinProposito'
@@ -45,7 +44,6 @@ function Home() {
         <Books />
         <Paths onChoose={setReason} />
         <Contact reason={reason} />
-        <Release />
       </main>
       <Footer />
     </>
