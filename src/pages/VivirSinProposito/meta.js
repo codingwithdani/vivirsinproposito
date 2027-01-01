@@ -5,6 +5,6 @@ export const META = {
   url: 'https://www.malaveautor.com/vivir-sin-proposito',
   title: 'Vivir sin Propósito — Carlos A. Aguilera (Malavé)',
   description: '¿Y si la presión de tener un propósito es lo que te impide vivir? Un libro que cuestiona el mandato del éxito a través de filosofía, psicología y cultura popular.',
-  image: 'https://www.malaveautor.com/preview-vivir-sin-proposito.jpg',
-  imageAlt: 'Portada del libro Vivir sin Propósito, de Carlos A. Aguilera (Malavé), junto a un globo rojo',
+  image: 'https://www.malaveautor.com/preview-vivir-sin-proposito-v2.jpg',
+  imageAlt: 'Portada del libro Vivir sin Propósito, de Carlos A. Aguilera (Malavé)',
 }
