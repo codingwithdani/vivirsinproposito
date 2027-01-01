@@ -56,7 +56,7 @@ function Books() {
         <div className="book-text">
           <h2>¿Y si nadie viene a rescatarte?</h2>
           <p>
-            La violencia en el trabajo no siempre se ve. <em>Gánale al Depredador</em> te da las herramientas para reconocerla, enfrentarla y salir adelante.
+            La violencia en el trabajo no siempre se ve. Este libro te da herramientas para reconocerla, enfrentarla y salir adelante.
           </p>
           <BookDetails items={[
             'Identifica patrones de violencia directa y sutil en tu entorno',
