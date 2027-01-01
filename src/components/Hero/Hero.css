@@ -1,74 +1,48 @@
 .hero {
-  background: var(--sky);
-  min-height: calc(100svh - var(--header-height));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2vw;
-  align-items: center;
-  padding: 1.5rem var(--gutter) 0;
-  overflow: hidden;
+  position: relative;
+  min-height: min(calc(100svh - var(--header-height)), 54rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem var(--gutter) 6rem;
 }
 
+/* Por encima del retrato, pero sin tapar los clics a su alrededor. */
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-bottom: 5.5rem;
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, min(5.4vw, 10vh), 5.5rem);
+  max-width: 8.6em;
   margin: 0;
+  font-size: clamp(2.9rem, 6.3vw, 7rem);
+  line-height: 1;
 }
 
 .hero p {
-  max-width: 50ch;
-  margin: 1.9rem 0;
-  color: var(--slate);
+  max-width: 30rem;
+  margin: 2rem 0 2.5rem;
 }
-
-.hero strong { color: var(--navy); }
 
 .hero-portrait {
-  position: relative;
-  align-self: end;
-  width: min(80vh, 50vw, 800px);
-  aspect-ratio: 960 / 952;
-}
-
-/* Luz blanca detrás del retrato para que no parezca recortado. */
-.hero-portrait::before {
-  content: '';
   position: absolute;
-  inset: -12% -14% 0;
-  background: radial-gradient(closest-side, #fff 0, rgba(255, 255, 255, 0) 100%);
-}
-
-.hero-portrait img {
-  position: relative;
+  right: var(--center);
+  bottom: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: min(46vw, 82svh, 46rem);
+  height: auto;
+  filter: grayscale(1) contrast(1.05);
 }
 
-.hero-portrait .balloon-anchor {
-  position: absolute;
-  right: 3%;
-  top: 4%;
-  width: 26%;
-  height: 36%;
-}
-
-@media (max-width: 799px) {
+@media (max-width: 767px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 2.5rem var(--gutter) 0;
+    min-height: 0;
+    padding-block: 2.5rem 25rem;
   }
 
-  .hero-content { padding-bottom: 1.25rem; }
-
   .hero-portrait {
-    width: min(100%, 460px);
-    justify-self: center;
+    right: 0;
+    width: min(92vw, 24rem);
   }
 }

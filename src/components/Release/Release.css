@@ -1,0 +1,57 @@
+.release {
+  position: relative;
+  overflow: clip;
+  min-height: min(92svh, 54rem);
+  display: flex;
+  align-items: center;
+  padding: var(--section) var(--gutter) 11rem;
+}
+
+.release-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Alto fijo para que los botones no salten al cambiar el titular. */
+.release h2 {
+  max-width: 8em;
+  min-height: 2.08em;
+  margin: 0;
+  font-size: clamp(2.7rem, 6vw, 6.5rem);
+}
+
+.release p { margin: 1.75rem 0 2rem; }
+
+.release-balloon,
+.release-tangle {
+  position: absolute;
+  right: 14vw;
+  bottom: 0;
+  width: min(23vw, 42svh, 21rem);
+}
+
+.release-balloon {
+  bottom: 5.2rem;
+  transition: transform 3.4s cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.is-released .release-balloon { transform: translate(4vw, -100vh) rotate(6deg); }
+
+@media (max-width: 767px) {
+  .release {
+    min-height: 0;
+    padding-block: 4.5rem 30rem;
+  }
+
+  .release-balloon,
+  .release-tangle {
+    right: 20vw;
+    width: 11.5rem;
+  }
+
+  .release-balloon { bottom: 3.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-balloon { transition: none; }
+}

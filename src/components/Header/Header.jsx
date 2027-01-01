@@ -9,12 +9,12 @@ function Header() {
   }
 
   return (
-    <header className="header">
+    <header className="header dark">
       <Link to="/" className="logo" onClick={handleLogo}>Carlos A. Aguilera (Malavé)</Link>
       <nav className="nav" aria-label="Principal">
         <Link to="/#sobre-mi">Sobre mí</Link>
-        <a href="https://malavelico.substack.com/" target="_blank" rel="noopener noreferrer">Blog</a>
         <Link to="/#libros">Libros</Link>
+        <a href="https://malavelico.substack.com/" target="_blank" rel="noopener noreferrer">Blog</a>
         <Link to="/#contacto">Contacto</Link>
       </nav>
     </header>

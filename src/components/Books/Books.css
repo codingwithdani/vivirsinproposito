@@ -1,116 +1,149 @@
-.books {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 0;
-}
-
+/* Cada libro tiene su escena, sacada de su portada. */
 .book {
   position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 5.5rem 5vw 6rem var(--gutter);
-  background: var(--white);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(2rem, 7vw, 8rem);
+  align-items: center;
+  padding: var(--section) var(--gutter);
 }
 
-.book img {
+.book > img {
   position: relative;
   display: block;
-  width: min(250px, 60%);
+  width: min(100%, 25rem);
   height: auto;
-  margin-bottom: 2.1rem;
-  box-shadow: 0 24px 40px -18px rgba(20, 33, 61, 0.4);
+  box-shadow: 0 2.5rem 4rem -2rem rgba(5, 10, 25, 0.6);
 }
+
+.book-text { position: relative; }
 
 .book h2 {
-  max-width: 20ch;
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.75rem, 3vw, 2.9rem);
-  line-height: 1.1;
+  margin: 0;
+  font-size: clamp(2.2rem, 3.7vw, 4rem);
 }
 
-.book > p {
-  max-width: 52ch;
-  margin: 0 0 1.25rem;
-  color: var(--slate);
+.book p {
+  max-width: 34rem;
+  margin: 1.5rem 0 1rem;
 }
 
-.book-details {
-  max-width: 52ch;
-  margin-bottom: 1.75rem;
+.book-balloon {
+  position: absolute;
+  top: -3.5rem;
+  right: max(3vw, var(--center));
+  width: min(10.5vw, 11rem);
 }
+
+/* ── Qué vas a encontrar ── */
+.book-details { margin-bottom: 2rem; }
 
 .book-details summary {
+  width: fit-content;
+  padding: 0.6rem 0;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
   cursor: pointer;
-  font-weight: 500;
 }
+
+.book-details summary::-webkit-details-marker { display: none; }
 
 .book-details ul {
-  margin: 0.75rem 0 0;
-  padding-left: 1.2rem;
-  color: var(--slate);
+  max-width: 32rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.book-details li + li { margin-top: 0.4rem; }
-
-.book .btn { margin-top: auto; }
-
-.book .balloon-anchor {
-  position: absolute;
-  right: 8%;
-  top: 12%;
-  width: 28%;
-  height: 260px;
+.book-details li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 
+/* ── Gánale al Depredador ── */
 .book--predator {
-  padding-inline: 5vw var(--gutter);
-  background: var(--paper);
+  --btn: var(--ink);
+  --btn-text: var(--paper);
+  grid-template-columns: 6fr 5fr;
+  background: var(--paper-mid);
+  color: var(--ink);
+}
+
+.book--predator > img {
+  order: 1;
+  justify-self: end;
+  box-shadow: 0 2.5rem 4rem -2rem rgba(20, 20, 20, 0.5);
 }
 
 .book--predator h2 {
-  font-family: var(--font-impact);
-  text-transform: uppercase;
+  max-width: 9em;
+  font: 400 clamp(2.6rem, 5.2vw, 5.6rem) / 1.02 var(--font-impact);
   letter-spacing: 0;
+  text-transform: uppercase;
 }
 
+/* Los zarpazos se trazan de arriba abajo, uno tras otro. */
 .book-claw {
   position: absolute;
-  right: 3%;
-  top: 4%;
-  height: min(46%, 440px);
+  top: -4%;
+  right: calc(var(--center) + 7vw);
+  height: 112%;
+  fill: var(--red);
 }
 
 .book-claw path {
-  fill: var(--red);
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-.book-claw path:nth-child(2) { transition-delay: 0.1s; }
-.book-claw path:nth-child(3) { transition-delay: 0.2s; }
+.book-claw path:nth-child(2) { transition-delay: 0.13s; }
+.book-claw path:nth-child(3) { transition-delay: 0.26s; }
+
 .is-clawed .book-claw path { clip-path: inset(0); }
 
-@media (max-width: 799px) {
-  .books { grid-template-columns: 1fr; }
+@media (max-width: 80rem) {
+  .book--predator p,
+  .book--predator ul { max-width: 22rem; }
+
+  .book-claw {
+    right: -12vw;
+    height: 50rem;
+  }
+
+  .book-balloon {
+    top: -5rem;
+    width: 8vw;
+  }
+}
+
+@media (max-width: 767px) {
   .book,
-  .book--predator { padding: 4rem var(--gutter); }
-  .book img {
-    align-self: center;
-    width: min(100%, 280px);
+  .book--predator {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
   }
 
-  /* El globo asoma por la esquina de la portada, sin tapar el título. */
-  .book .balloon-anchor {
-    left: calc(50% + 100px);
-    right: auto;
-    top: 4.5rem;
-    width: 50px;
-    height: 60px;
+  .book > img { width: min(74%, 18rem); }
+
+  .book--predator > img {
+    order: 0;
+    justify-self: start;
   }
 
-  .book-claw { height: 340px; }
+  .book-claw {
+    top: -1rem;
+    right: -1rem;
+    height: 34rem;
+  }
+
+  .book-balloon {
+    top: -1rem;
+    right: 1.5rem;
+    width: 4.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,57 +1,72 @@
 import { useState } from 'react'
 import './Paths.css'
 
+/* `reason` llega al formulario de contacto como motivo del mensaje. */
 const PATHS = [
   {
-    id: 'leer',
-    image: '/camino-leer.webp',
-    alt: 'Personas sentadas leyendo un libro de tapa roja',
-    title: 'Quiero leer',
-    text: 'Dos libros para cuestionar lo que solemos aceptar sin pensarlo.',
-    cta: 'Ver los libros',
-    href: '#libros',
-  },
-  {
-    id: 'personas',
+    id: 'vida',
     image: '/camino-personas.webp',
-    alt: 'Dos personas conversando en una mesa junto a la ventana',
+    width: 960,
+    height: 640,
     title: 'Quiero revisar algo en mi vida',
     text: 'Acompañamiento individual para quienes están revisando creencias, decisiones o estilos de vida que ya no les satisfacen.',
     cta: 'Escribir a Carlos',
-    href: '#contacto',
+    reason: 'Acompañamiento individual',
   },
   {
-    id: 'equipos',
+    id: 'equipo',
     image: '/camino-equipos.webp',
-    alt: 'Equipo reunido trabajando alrededor de una mesa',
+    width: 960,
+    height: 640,
     title: 'Quiero trabajarlo con mi equipo',
-    text: 'Abordaje para identificar y resolver los puntos de fricción organizacional y de las dinámicas humanas.',
+    text: 'Consultoría para identificar y resolver los puntos de fricción en la organización y co-crear entornos laborales saludables.',
     cta: 'Pedir información',
-    href: '#contacto',
+    reason: 'Trabajo con mi equipo',
+  },
+  {
+    id: 'hablar',
+    image: '/carlos.webp',
+    width: 1254,
+    height: 1254,
+    title: 'Quiero invitarte a hablar',
+    text: 'Conferencias y talleres de pensamiento crítico. También podcasts, medios digitales, radio y televisión.',
+    cta: 'Proponer una fecha',
+    reason: 'Conferencia, taller o entrevista',
   },
 ]
 
-function Paths() {
-  const [active, setActive] = useState('personas')
+/* Los paneles se abren al pasar el ratón, al tocarlos o con el teclado. */
+function Paths({ onChoose }) {
+  const [active, setActive] = useState('vida')
 
   return (
     <section className="paths" id="caminos">
-      <h2 className="paths-title">¿Qué te trae por aquí?</h2>
+      <h2>¿Qué te trae por aquí?</h2>
       <div className="paths-row">
-        {PATHS.map(({ id, image, alt, title, text, cta, href }) => (
+        {PATHS.map(({ id, image, width, height, title, text, cta, reason }) => (
           <article
             key={id}
             className={`path path--${id}${active === id ? ' is-active' : ''}`}
-            onPointerEnter={() => setActive(id)}
-            onClick={() => setActive(id)}
-            onFocus={() => setActive(id)}
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActive(id) }}
           >
-            <img src={image} alt={alt} width="960" height="640" loading="lazy" />
-            <div className="balloon-anchor" data-light="" />
-            <div className="path-body">
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <a className="btn btn--light" href={href}>{cta}</a>
+            <img src={image} alt="" width={width} height={height} loading="lazy" />
+            <h3>
+              <button
+                type="button"
+                className="path-open"
+                aria-expanded={active === id}
+                aria-controls={`camino-${id}`}
+                onClick={() => setActive(id)}
+                onFocus={(event) => { if (event.target.matches(':focus-visible')) setActive(id) }}
+              >
+                {title}
+              </button>
+            </h3>
+            <div className="path-more" id={`camino-${id}`}>
+              <div>
+                <p>{text}</p>
+                <a className="btn" href="#contacto" onClick={() => onChoose(reason)}>{cta}</a>
+              </div>
             </div>
           </article>
         ))}

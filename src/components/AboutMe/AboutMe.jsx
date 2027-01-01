@@ -1,8 +1,11 @@
+import DrawnLine from '../DrawnLine/DrawnLine'
+import { TANGLE } from '../../drawings'
 import './AboutMe.css'
 
 function AboutMe() {
   return (
     <section className="about" id="sobre-mi">
+      <DrawnLine className="about-tangle" viewBox="0 0 560 530" path={TANGLE} duration={6500} />
       <div className="about-text">
         <h2>Una mirada crítica construida desde la experiencia</h2>
         <p>
@@ -15,13 +18,6 @@ function AboutMe() {
           ¿Vale la pena asumir ese costo para mantener una versión idealizada de nosotros mismos?
         </p>
       </div>
-      <figure className="about-figure">
-        <div className="about-photo">
-          <img src="/carlos.webp" alt="Carlos A. Aguilera (Malavé) hablando en una conferencia" width="1254" height="1254" loading="lazy" />
-        </div>
-        <figcaption>Carlos A. Aguilera (Malavé), psicólogo, autor y conferencista</figcaption>
-        <div className="balloon-anchor" data-light="" />
-      </figure>
     </section>
   )
 }

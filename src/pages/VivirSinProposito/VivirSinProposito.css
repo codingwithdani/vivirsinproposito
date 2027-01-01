@@ -1,125 +1,113 @@
 /* ── Inicio ── */
 .vsp-hero {
-  background: var(--sky);
-  min-height: calc(100svh - var(--header-height));
+  min-height: min(calc(100svh - var(--header-height)), 58rem);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 5vw;
   align-items: center;
-  padding: 2.5rem var(--gutter) 4.5rem;
-  overflow: hidden;
-}
-
-/* Por encima de la luz de la portada, que si no aclara los botones. */
-.vsp-hero-content {
-  position: relative;
-  z-index: 1;
+  padding: 2rem var(--gutter) 5rem;
+  overflow: clip;
 }
 
 .vsp-hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, min(4.7vw, 8.6vh), 4.9rem);
+  font-size: clamp(2.5rem, min(4.9vw, 9svh), 5.4rem);
 }
 
 .vsp-hero p {
-  max-width: 50ch;
-  margin: 1.75rem 0;
-  color: var(--slate);
+  max-width: 34rem;
+  margin: 2rem 0 2.5rem;
 }
 
 .vsp-cover {
   position: relative;
-  justify-self: start;
-  width: min(74%, 42vh);
-}
-
-/* La portada es del mismo celeste que el fondo: la luz blanca la separa. */
-.vsp-cover::before {
-  content: '';
-  position: absolute;
-  inset: -22% -45%;
-  background: radial-gradient(closest-side, #fff 30%, rgba(255, 255, 255, 0) 100%);
+  width: min(70%, 44svh, 26rem);
 }
 
 .vsp-cover img {
-  position: relative;
   display: block;
   width: 100%;
   height: auto;
-  box-shadow: 0 24px 40px -18px rgba(20, 33, 61, 0.45);
+  box-shadow: 0 2.5rem 4rem -2rem rgba(5, 10, 25, 0.6);
 }
 
-.vsp-cover .balloon-anchor {
+/* El globo de la portada, que se ha escapado del libro. */
+.vsp-balloon {
   position: absolute;
-  left: 104%;
-  top: 8%;
-  width: 40%;
-  height: 40%;
+  top: -6%;
+  left: 108%;
+  width: 32%;
 }
 
 /* ── La idea ── */
 .vsp-idea {
-  background: var(--white);
+  position: relative;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6vw;
-  align-items: center;
-  padding: 8rem var(--gutter);
+  align-items: start;
+  padding: var(--section) var(--gutter) calc(25vw + 4rem);
+}
+
+.vsp-stairs {
+  position: absolute;
+  left: 0;
+  bottom: 1rem;
+  width: 100%;
 }
 
 .vsp-idea h2 {
   max-width: 10ch;
   margin: 0;
-  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  font-size: clamp(2.6rem, 6vw, 6.5rem);
 }
 
 .vsp-idea p {
-  margin: 1.25rem 0 0;
-  font-size: 1.2rem;
-  color: var(--slate);
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
 }
 
 .vsp-idea .vsp-idea-lead {
-  margin-top: 0;
-  font-size: 1.45rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--navy);
+  margin-top: 0.5rem;
+  font: 400 clamp(1.6rem, 2.3vw, 2.25rem) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 /* ── Pregunta ── */
 .vsp-quote {
-  background: var(--navy);
-  color: var(--white);
-  min-height: 80vh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 24%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8vw;
   align-items: center;
-  padding: 7rem var(--gutter);
+  padding: var(--section) var(--gutter);
 }
 
 .vsp-quote blockquote {
   margin: 0;
-  font: 400 clamp(2.3rem, 5.4vw, 5.25rem) / 1.06 var(--font-display);
-  letter-spacing: -0.015em;
+  font: 400 clamp(2.5rem, 5.4vw, 6rem) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.vsp-quote .balloon-anchor { height: 260px; }
+.vsp-question {
+  width: min(19vw, 17rem);
+  margin-right: 4vw;
+}
 
 /* ── Reseña y contenido ── */
 .vsp-inside {
-  background: var(--paper);
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 8vw;
   align-items: start;
-  padding: 7rem var(--gutter);
+  padding: var(--section) var(--gutter);
 }
 
 .vsp-inside h2 {
   margin: 0 0 2rem;
-  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  font-size: clamp(2.2rem, 3.4vw, 3.5rem);
 }
 
 .vsp-tiktok {
@@ -131,127 +119,112 @@
   background: #000;
 }
 
-.vsp-review a {
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .vsp-contents ul {
   list-style: none;
-  margin: 0 0 2.25rem;
+  margin: 0 0 2.5rem;
   padding: 0;
 }
 
 .vsp-contents li {
   padding: 1.6rem 0;
-  border-top: 1px solid rgba(20, 33, 61, 0.2);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 
-.vsp-contents li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
+.vsp-contents li:first-child { padding-top: 0; }
 
 .vsp-contents h3 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .vsp-contents p {
+  max-width: 42rem;
   margin: 0;
-  color: var(--slate);
 }
 
 /* ── Prensa ── */
 .vsp-press {
-  background: var(--white);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2.25rem 5vw;
   align-items: end;
-  padding: 7rem var(--gutter);
+  padding: var(--section) var(--gutter);
 }
 
 .vsp-press figure { margin: 0; }
 
 .vsp-press blockquote {
   margin: 0;
-  font: 400 clamp(1.8rem, 3.6vw, 3.5rem) / 1.14 var(--font-display);
-  letter-spacing: -0.01em;
+  font: 400 clamp(1.9rem, 3.7vw, 4rem) / 1.12 var(--font-display);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.vsp-press figcaption {
-  margin-top: 1.5rem;
-  color: var(--slate);
+.vsp-press figcaption { margin-top: 1.75rem; }
+
+@media (max-width: 1023px) {
+  .vsp-inside {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 5vw;
+  }
+
+  .vsp-press {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
 }
 
-@media (max-width: 799px) {
+@media (max-width: 767px) {
+  .vsp-hero,
+  .vsp-idea,
+  .vsp-quote,
+  .vsp-inside { grid-template-columns: 1fr; }
+
   .vsp-hero {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    padding: 2rem var(--gutter) 4rem;
+    min-height: 0;
+    gap: 2.75rem;
+    padding-block: 1.5rem 4.5rem;
   }
 
-  /* Portada primero, grande y centrada, con el globo asomando por la esquina. */
+  /* La portada va primero. */
   .vsp-cover {
     order: -1;
-    justify-self: center;
-    width: min(100%, 320px);
+    width: min(74%, 18rem);
   }
 
-  .vsp-cover .balloon-anchor {
-    left: 84%;
-    top: 4%;
-    width: 20%;
-    height: 14%;
+  .vsp-balloon {
+    top: -2%;
+    left: 107%;
+    width: 25%;
   }
 
-  .vsp-idea,
-  .vsp-inside {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding: 4.5rem var(--gutter);
+  .vsp-idea {
+    gap: 2rem;
+    padding-bottom: 16rem;
   }
 
-  .vsp-idea { gap: 1.75rem; }
-  .vsp-idea p { font-size: 1.0625rem; }
-  .vsp-idea .vsp-idea-lead { font-size: 1.25rem; }
-  .vsp-inside { gap: 2.5rem; }
+  /* Más grande que la pantalla: se ve la escalera y cómo se suelta la línea. */
+  .vsp-stairs {
+    left: -1.25rem;
+    width: 46rem;
+    stroke-width: 4;
+  }
+
+  .vsp-quote { gap: 3rem; }
+
+  .vsp-question {
+    justify-self: end;
+    width: 8rem;
+    margin-right: 2rem;
+  }
+
+  .vsp-inside { gap: 4rem; }
 
   /* El vídeo es vertical: a todo el ancho no cabría en pantalla. */
   .vsp-tiktok {
     max-width: 400px;
     margin-inline: auto;
   }
-
-  .vsp-quote {
-    grid-template-columns: 1fr;
-    padding: 3.5rem var(--gutter) 5rem;
-  }
-
-  .vsp-quote .balloon-anchor {
-    order: -1;
-    height: 220px;
-  }
-
-  .vsp-press {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    padding: 4.5rem var(--gutter);
-  }
-
-  .vsp-hero h1 { font-size: clamp(2.3rem, 8.4vw, 3.75rem); }
-}
-
-/* Entre móvil y escritorio el vídeo no deja sitio a dos columnas cómodas. */
-@media (min-width: 800px) and (max-width: 1000px) {
-  .vsp-inside {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 5vw;
-  }
-
-  .vsp-cover { width: 58%; }
 }

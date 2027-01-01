@@ -6,17 +6,15 @@ import Header from './components/Header/Header'
 import Hero from './components/Hero/Hero'
 import AboutMe from './components/AboutMe/AboutMe'
 import Paths from './components/Paths/Paths'
-import Services from './components/Services/Services'
 import Books from './components/Books/Books'
-import LetGo from './components/LetGo/LetGo'
-import Balloon from './components/Balloon/Balloon'
+import Release from './components/Release/Release'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
 import VivirSinProposito from './pages/VivirSinProposito/VivirSinProposito'
 
 function Home() {
   const location = useLocation()
-  const [released, setReleased] = useState(false)
+  const [reason, setReason] = useState('')
 
   useEffect(() => {
     if (location.hash) {
@@ -44,13 +42,11 @@ function Home() {
       <main>
         <Hero />
         <AboutMe />
-        <Paths />
         <Books />
-        <Services />
-        <LetGo released={released} onToggle={() => setReleased((value) => !value)} />
-        <Contact />
+        <Paths onChoose={setReason} />
+        <Contact reason={reason} />
+        <Release />
       </main>
-      <Balloon released={released} />
       <Footer />
     </>
   )

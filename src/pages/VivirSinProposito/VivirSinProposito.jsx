@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
-import LetGo from '../../components/LetGo/LetGo'
-import Balloon from '../../components/Balloon/Balloon'
+import Release from '../../components/Release/Release'
+import DrawnLine from '../../components/DrawnLine/DrawnLine'
+import { LOOSE_BALLOON, LOOSE_BALLOON_FILL, QUESTION, QUESTION_BALLOON_FILL, STAIRS } from '../../drawings'
 import { META } from './meta'
 import './VivirSinProposito.css'
 
@@ -30,8 +31,6 @@ const CONTENTS = [
 ]
 
 function VivirSinProposito() {
-  const [released, setReleased] = useState(false)
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -63,7 +62,7 @@ function VivirSinProposito() {
       </Helmet>
       <Header />
       <main>
-        <section className="vsp-hero">
+        <section className="vsp-hero dark">
           <div className="vsp-hero-content">
             <h1>¿Y si la presión de tener un Propósito es, precisamente, lo que te impide vivir?</h1>
             <p>
@@ -71,16 +70,20 @@ function VivirSinProposito() {
             </p>
             <div className="btn-row">
               <a className="btn" href={AMAZON_URL} target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>
-              <Link className="btn btn--line" to="/#contacto">Contactar al autor</Link>
+              <Link className="link" to="/#contacto">Contactar al autor</Link>
             </div>
           </div>
           <div className="vsp-cover">
             <img src="/VivirSinProposito-v2.webp" alt="Portada del libro Vivir sin Propósito" width="1000" height="1600" fetchPriority="high" />
-            <div className="balloon-anchor" />
+            <svg className="vsp-balloon drawing" viewBox="0 90 200 560" strokeWidth="2.4" aria-hidden="true">
+              <path className="drawing-red" d={LOOSE_BALLOON_FILL} />
+              <path d={LOOSE_BALLOON} />
+            </svg>
           </div>
         </section>
 
         <section className="vsp-idea">
+          <DrawnLine className="vsp-stairs" viewBox="0 0 1440 360" path={STAIRS} duration={5000} />
           <h2>Este libro propone algo diferente</h2>
           <div>
             <p className="vsp-idea-lead">
@@ -95,11 +98,14 @@ function VivirSinProposito() {
           </div>
         </section>
 
-        <section className="vsp-quote">
+        <section className="vsp-quote dark">
           <blockquote>
             ¿Qué pasa si el problema no eres tú, sino la pregunta que te han enseñado a hacerte?
           </blockquote>
-          <div className="balloon-anchor" data-light="" />
+          <svg className="vsp-question drawing" viewBox="40 0 270 640" strokeWidth="2.6" aria-hidden="true">
+            <path className="drawing-red" d={QUESTION_BALLOON_FILL} />
+            <path d={QUESTION} />
+          </svg>
         </section>
 
         <section className="vsp-inside">
@@ -114,7 +120,7 @@ function VivirSinProposito() {
               loading="lazy"
               title="Reseña de Vivir sin Propósito por @ladivinalectora"
             />
-            <a href="https://www.tiktok.com/@ladivinalectora/video/7509219865564122373" target="_blank" rel="noopener noreferrer">
+            <a className="link" href="https://www.tiktok.com/@ladivinalectora/video/7509219865564122373" target="_blank" rel="noopener noreferrer">
               Ver la reseña en TikTok
             </a>
           </div>
@@ -132,7 +138,7 @@ function VivirSinProposito() {
           </div>
         </section>
 
-        <section className="vsp-press">
+        <section className="vsp-press dark">
           <figure>
             <blockquote>
               «Un texto tan riguroso como cercano, que se rehúsa a simplificar la complejidad de lo humano.»
@@ -144,9 +150,8 @@ function VivirSinProposito() {
           </a>
         </section>
 
-        <LetGo released={released} onToggle={() => setReleased((value) => !value)} alwaysBuy />
+        <Release />
       </main>
-      <Balloon released={released} />
       <Footer />
     </>
   )
