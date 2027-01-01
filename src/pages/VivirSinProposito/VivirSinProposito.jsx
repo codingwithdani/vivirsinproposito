@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
 import Release from '../../components/Release/Release'
 import DrawnLine from '../../components/DrawnLine/DrawnLine'
 import { QUESTION, QUESTION_BALLOON_FILL, STAIRS } from '../../drawings'
-import { META } from './meta'
+import Seo from '../../components/Seo/Seo'
+import { LIVING_PAGE } from '../../seo'
 import './VivirSinProposito.css'
 
 const AMAZON_URL = 'https://amzn.to/3Sxyw8P'
@@ -37,29 +37,7 @@ function VivirSinProposito() {
 
   return (
     <>
-      <Helmet>
-        <title>{META.title}</title>
-        <meta name="description" content={META.description} />
-        <link rel="canonical" href={META.url} />
-        <meta property="og:type" content="book" />
-        <meta property="og:url" content={META.url} />
-        <meta property="og:title" content={META.title} />
-        <meta property="og:description" content={META.description} />
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Vivir sin Propósito",
-          "url": "https://www.malaveautor.com/vivir-sin-proposito",
-          "description": "¿Y si la presión de tener un propósito es lo que te impide vivir?",
-          "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.malaveautor.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Vivir sin Propósito", "item": "https://www.malaveautor.com/vivir-sin-proposito" }
-            ]
-          }
-        })}</script>
-      </Helmet>
+      <Seo page={LIVING_PAGE} />
       <Header />
       <main>
         <section className="vsp-hero dark">
@@ -69,7 +47,7 @@ function VivirSinProposito() {
               Desde que somos pequeños, el mundo nos dice que necesitamos un Propósito. Una misión. Un legado. Y si no lo tienes, algo está mal en ti.
             </p>
             <div className="btn-row">
-              <a className="btn" href={AMAZON_URL} target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>
+              <a className="btn" href={AMAZON_URL} target="_blank" rel="sponsored noopener noreferrer">Comprar en Amazon</a>
               <Link className="link" to="/#contacto">Contactar al autor</Link>
             </div>
           </div>
@@ -80,7 +58,7 @@ function VivirSinProposito() {
 
         <section className="vsp-idea">
           <DrawnLine className="vsp-stairs" viewBox="0 0 1440 360" path={STAIRS} duration={5000} />
-          <h2>Este libro propone algo diferente</h2>
+          <h2>Vivir sin Propósito propone algo diferente</h2>
           <div>
             <p className="vsp-idea-lead">
               La búsqueda constante de sentido puede ser, paradójicamente, lo que más nos aleja de vivir.
@@ -130,7 +108,7 @@ function VivirSinProposito() {
                 </li>
               ))}
             </ul>
-            <a className="btn" href={AMAZON_URL} target="_blank" rel="noopener noreferrer">Quiero el libro</a>
+            <a className="btn" href={AMAZON_URL} target="_blank" rel="sponsored noopener noreferrer">Quiero el libro</a>
           </div>
         </section>
 

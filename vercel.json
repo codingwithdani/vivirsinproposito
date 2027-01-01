@@ -13,9 +13,7 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
-  ],
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)\\.(jpg|jpeg|webp|png|svg|ico)",

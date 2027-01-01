@@ -48,7 +48,7 @@ function Books() {
             'Explora personajes icónicos como espejos de tu propia historia',
             'Un diálogo íntimo que abre posibilidades en lugar de cerrarlas',
           ]} />
-          <Link className="btn" to="/vivir-sin-proposito">Quiero saber más</Link>
+          <Link className="btn" to="/vivir-sin-proposito">Descubre Vivir sin Propósito</Link>
         </div>
       </article>
 
@@ -62,7 +62,7 @@ function Books() {
         <div className="book-text">
           <h2>¿Y si nadie viene a rescatarte?</h2>
           <p>
-            La violencia en el trabajo no siempre se ve. A veces es sutil, silenciosa, sistemática. Este libro te da las herramientas para reconocerla, enfrentarla y salir adelante.
+            La violencia en el trabajo no siempre se ve. A veces es sutil, silenciosa, sistemática. <em>Gánale al Depredador</em> te da las herramientas para reconocerla, enfrentarla y salir adelante.
           </p>
           <BookDetails items={[
             'Identifica patrones de violencia directa y sutil en tu entorno',
@@ -70,7 +70,7 @@ function Books() {
             'Toma medidas preventivas antes de que el daño se profundice',
             'Escrito de forma amena, como un juego con reglas claras para ganar',
           ]} />
-          <a className="btn" href="https://amzn.to/4eDQs9f" target="_blank" rel="noopener noreferrer">Comprar en Amazon</a>
+          <a className="btn" href="https://amzn.to/4eDQs9f" target="_blank" rel="sponsored noopener noreferrer">Comprar en Amazon</a>
         </div>
       </article>
     </section>

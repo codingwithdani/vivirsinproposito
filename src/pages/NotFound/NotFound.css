@@ -1,0 +1,9 @@
+.not-found { padding: var(--section) var(--gutter); }
+
+.not-found h1 {
+  max-width: 9em;
+  margin: 0;
+  font-size: clamp(2.7rem, 6vw, 6.5rem);
+}
+
+.not-found p { margin: 1.75rem 0 2rem; }

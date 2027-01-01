@@ -1,20 +1,19 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
 import './common.css'
 import App from './App.jsx'
 
-// Evita título, descripción y canonical duplicados con los de cada página.
-document.querySelectorAll('[data-default-head]').forEach((element) => element.remove())
-
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </HelmetProvider>
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 )
+
+// Publicada, la página ya trae su contenido en el HTML. En desarrollo, no.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)
