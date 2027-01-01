@@ -73,7 +73,7 @@ a {
 }
 
 @media (max-width: 767px) {
-  :root { --header-height: 6.5rem; }
+  :root { --header-height: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

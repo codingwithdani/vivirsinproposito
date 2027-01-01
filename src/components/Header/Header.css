@@ -1,6 +1,6 @@
 .header {
   position: relative;
-  z-index: 1;
+  z-index: 10;
   min-height: var(--header-height);
   display: flex;
   flex-wrap: wrap;
@@ -22,6 +22,8 @@
 
 .nav a { padding: 0.6rem 0; }
 
+.menu-toggle { display: none; }
+
 @media (hover: hover) {
   .nav a:hover {
     text-decoration: underline;
@@ -31,17 +33,42 @@
 }
 
 @media (max-width: 767px) {
-  .header { padding-block: 1rem 0.25rem; }
+  .header {
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
 
-  .logo {
-    flex-basis: 100%;
-    font-size: 1.4rem;
+  .logo { font-size: 1.4rem; }
+
+  .logo-alias { display: none; }
+
+  .menu-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
 
   .nav {
-    flex-basis: 100%;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-size: 1rem;
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    min-height: calc(100svh - var(--header-height));
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 2rem;
+    background: inherit;
+  }
+
+  .nav.is-open { display: flex; }
+
+  .nav a {
+    padding: 0.7rem 0;
+    font: 400 1.9rem/1.2 var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
