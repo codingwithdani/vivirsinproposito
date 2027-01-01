@@ -37,6 +37,9 @@
 }
 
 /* ── Qué vas a encontrar ── */
+.book p + .btn { margin-top: 1rem; }
+
+
 .book-details { margin-bottom: 2rem; }
 
 .book-details summary {

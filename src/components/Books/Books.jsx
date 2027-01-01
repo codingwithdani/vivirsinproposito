@@ -40,14 +40,8 @@ function Books() {
         <div className="book-text">
           <h2>¿Y si realmente no es necesario tener un Propósito para ser feliz?</h2>
           <p>
-            Vivimos bombardeados por la idea de que debemos tener un gran propósito, dejar un legado y trascender. Pero, ¿qué pasa si esa presión es, en sí misma, lo que te impide vivir plenamente?
+            Un libro para soltar la presión de dejar un legado y trascender.
           </p>
-          <BookDetails items={[
-            'Cuestiona los mandatos culturales sobre el éxito y el significado',
-            'Descubre nuevas formas de habitar tu vida con aceptación y presencia',
-            'Explora personajes icónicos como espejos de tu propia historia',
-            'Un diálogo íntimo que abre posibilidades en lugar de cerrarlas',
-          ]} />
           <Link className="btn" to="/vivir-sin-proposito">Descubre Vivir sin Propósito</Link>
         </div>
       </article>
@@ -62,7 +56,7 @@ function Books() {
         <div className="book-text">
           <h2>¿Y si nadie viene a rescatarte?</h2>
           <p>
-            La violencia en el trabajo no siempre se ve. A veces es sutil, silenciosa, sistemática. <em>Gánale al Depredador</em> te da las herramientas para reconocerla, enfrentarla y salir adelante.
+            La violencia en el trabajo no siempre se ve. <em>Gánale al Depredador</em> te da las herramientas para reconocerla, enfrentarla y salir adelante.
           </p>
           <BookDetails items={[
             'Identifica patrones de violencia directa y sutil en tu entorno',
