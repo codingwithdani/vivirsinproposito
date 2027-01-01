@@ -61,6 +61,9 @@ function prerender() {
         root: config.root,
         appType: 'custom',
         logLevel: 'error',
+        // Sin esto, compilar estropea la caché de un `pnpm dev` abierto.
+        cacheDir: 'node_modules/.vite-prerender',
+        optimizeDeps: { noDiscovery: true },
         server: { middlewareMode: true, ws: false },
       })
 

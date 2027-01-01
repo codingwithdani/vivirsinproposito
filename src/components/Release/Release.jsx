@@ -17,7 +17,7 @@ function Release() {
       </svg>
       <div className="release-content">
         <h2 aria-live="polite">{released ? 'Ya está. No pasó nada malo.' : '¿Listo para soltar la presión?'}</h2>
-        <p><em>Vivir sin Propósito</em> está disponible en formato físico y digital.</p>
+        <p>En formato físico y digital.</p>
         <div className="btn-row">
           <a className="btn" href="https://amzn.to/3Sxyw8P" target="_blank" rel="sponsored noopener noreferrer">Comprar en Amazon</a>
           <button type="button" className="link" onClick={() => setReleased((value) => !value)}>

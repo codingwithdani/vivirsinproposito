@@ -14,19 +14,15 @@ const AMAZON_URL = 'https://amzn.to/3Sxyw8P'
 const CONTENTS = [
   {
     title: 'Cuestiona los mandatos culturales',
-    text: 'Descubre cómo el discurso del éxito y el significado opera como una trampa invisible que muchos no logran ver hasta que el agotamiento los detiene.',
+    text: 'El discurso del éxito como trampa invisible.',
   },
   {
     title: 'Nuevas formas de habitar tu vida',
-    text: 'Explora la aceptación y la presencia como alternativas reales al ciclo de metas y frustraciones que caracteriza la vida moderna.',
+    text: 'Aceptación y presencia, en vez de metas y frustraciones.',
   },
   {
     title: 'Personajes icónicos como espejos',
-    text: 'Reconócete en historias que conoces, pero vistas desde un ángulo que nunca habías considerado. La cultura popular como herramienta de autoconocimiento.',
-  },
-  {
-    title: 'Un diálogo que abre posibilidades',
-    text: 'No es un manual de instrucciones. Es una conversación honesta que invita a pensar, sentir y, sobre todo, a decidir qué quieres hacer con tu propia existencia.',
+    text: 'Historias que conoces, vistas desde otro ángulo.',
   },
 ]
 
@@ -44,7 +40,7 @@ function VivirSinProposito() {
           <div className="vsp-hero-content">
             <h1>¿Y si la presión de tener un Propósito es, precisamente, lo que te impide vivir?</h1>
             <p>
-              Desde que somos pequeños, el mundo nos dice que necesitamos un Propósito. Una misión. Un legado. Y si no lo tienes, algo está mal en ti.
+              El mundo nos dice que necesitamos un Propósito. Y si no lo tienes, algo está mal en ti.
             </p>
             <div className="btn-row">
               <a className="btn" href={AMAZON_URL} target="_blank" rel="sponsored noopener noreferrer">Comprar en Amazon</a>
@@ -59,17 +55,9 @@ function VivirSinProposito() {
         <section className="vsp-idea">
           <DrawnLine className="vsp-stairs" viewBox="0 0 1440 360" path={STAIRS} duration={5000} />
           <h2>Vivir sin Propósito propone algo diferente</h2>
-          <div>
-            <p className="vsp-idea-lead">
-              La búsqueda constante de sentido puede ser, paradójicamente, lo que más nos aleja de vivir.
-            </p>
-            <p>
-              No es un llamado a la pasividad ni al nihilismo. Es una invitación a explorar qué ocurre cuando soltamos la presión de tener que ser «Alguien».
-            </p>
-            <p>
-              A través de personajes icónicos de la cultura popular, reflexiones filosóficas y psicología aplicada, Carlos A. Aguilera (Malavé) construye un diálogo íntimo que abre posibilidades en lugar de cerrarlas.
-            </p>
-          </div>
+          <p>
+            A través de personajes de la cultura popular, filosofía y psicología, te invita a soltar la presión de tener que ser «Alguien».
+          </p>
         </section>
 
         <section className="vsp-quote dark">
@@ -120,7 +108,7 @@ function VivirSinProposito() {
             <figcaption>Jorge Gómez Jiménez, <cite>Letralia, Tierra de Letras</cite></figcaption>
           </figure>
           <a className="btn btn--line" href="https://letralia.com/entrevistas/2025/10/05/malave/" target="_blank" rel="noopener noreferrer">
-            Leer la entrevista completa
+            Leer la entrevista
           </a>
         </section>
 
