@@ -11,7 +11,7 @@
 
 .vsp-hero h1 {
   margin: 0;
-  font-size: clamp(2.5rem, min(4.9vw, 9svh), 5.4rem);
+  font-size: clamp(2.5rem, min(5.4vw, 10svh), 6rem);
 }
 
 .vsp-hero p {
@@ -20,8 +20,7 @@
 }
 
 .vsp-cover {
-  justify-self: end;
-  width: min(80%, 44svh, 26rem);
+  width: min(90%, 46svh, 28rem);
 }
 
 .vsp-cover img {
